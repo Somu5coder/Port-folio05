@@ -5,18 +5,18 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-ink: #0b1230;
-  --color-ink-muted: #4b5575;
-  --color-navy-deep: #040624;
-  --color-navy-card: #0c1038;
-  --color-violet-band: #3e0a99;
-  --color-violet-deep: #24045c;
-  --color-accent-blue: #2706c4;
-  --color-accent-blue-hover: #1d0498;
-  --color-accent-amber: #f57c00;
-  --color-accent-yellow: #ffcc00;
-  --color-mist: #edf1fa;
-  --color-canvas: #f8f9fc;
+  --color-ink: #071a21;
+  --color-ink-muted: #456068;
+  --color-navy-deep: #071a21;
+  --color-navy-card: #0c2932;
+  --color-violet-band: #0f5257;
+  --color-violet-deep: #07292d;
+  --color-accent-blue: #0f766e;
+  --color-accent-blue-hover: #0b5e58;
+  --color-accent-amber: #ea580c;
+  --color-accent-yellow: #fbbf24;
+  --color-mist: #e6eff1;
+  --color-canvas: #f4f7f8;
 }
 
 @layer base {
@@ -98,13 +98,13 @@
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #edf1fa;
+  background: #e6eff1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3e0a99;
+  background: #0f766e;
   border-radius: 9999px;
-  border: 2px solid #edf1fa;
+  border: 2px solid #e6eff1;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2706c4;
+  background: #0b5e58;
 }

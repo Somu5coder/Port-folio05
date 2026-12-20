@@ -42,7 +42,7 @@ export function Projects() {
   }, [selected]);
 
   return (
-    <section id="work" className="bg-[#040624] py-20 lg:py-24 text-white">
+    <section id="work" className="bg-[#071a21] py-20 lg:py-24 text-white">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -54,17 +54,17 @@ export function Projects() {
           <div className="flex items-center justify-center gap-3">
             <Laptop className="w-8 h-8 text-white" strokeWidth={2.2} />
             <h2 className="text-[clamp(1.9rem,3.4vw,2.5rem)] font-extrabold tracking-tight text-white">
-              Projects <span className="text-[#ffcc00]">Made</span>
+              Projects <span className="text-[#fbbf24]">Made</span>
             </h2>
           </div>
 
-          <p className="mt-3 text-[15px] text-white/75">
+          <p className="mt-3 text-[15px] text-[#c7dcdf]">
             Live repositories from{' '}
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-[#ffcc00] font-semibold hover:underline"
+              className="text-[#fbbf24] font-semibold hover:underline"
             >
               github.com/Somu5coder
             </a>
@@ -73,7 +73,7 @@ export function Projects() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="mt-6 inline-flex flex-wrap justify-center items-center gap-1 p-1.5 rounded-xl bg-white/5 border border-white/10"
+            className="mt-6 inline-flex flex-wrap justify-center items-center gap-1 p-1.5 rounded-xl bg-white/6 border border-white/10"
           >
             {PROJECT_FILTERS.map((tab) => {
               const active = filter === tab.id;
@@ -84,15 +84,15 @@ export function Projects() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`relative px-4 py-2 text-[13.5px] font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcc00] ${
-                    active ? 'text-[#040624]' : 'text-white/80 hover:text-white'
+                  className={`relative px-4 py-2 text-[13.5px] font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fbbf24] ${
+                    active ? 'text-[#071a21]' : 'text-white/80 hover:text-white'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="project-filter-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 bg-[#ffcc00] rounded-lg"
+                      className="absolute inset-0 bg-[#fbbf24] rounded-lg"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -128,9 +128,9 @@ export function Projects() {
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 whileHover={{ y: -6 }}
-                className="group text-left flex flex-col relative rounded-xl overflow-hidden bg-[#0c1038] border border-white/10 shadow-[0_14px_34px_rgba(0,0,0,0.35)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcc00]"
+                className="group text-left flex flex-col relative rounded-xl overflow-hidden bg-[#0c2932] border border-white/10 hover:border-[#fbbf24]/50 shadow-[0_14px_34px_rgba(0,0,0,0.35)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fbbf24] transition-colors"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#101642]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#092129]">
                   <img
                     src={project.image}
                     alt={`${project.title} preview`}
@@ -138,30 +138,30 @@ export function Projects() {
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#040624]/85 via-[#040624]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                    className="absolute inset-0 bg-gradient-to-t from-[#071a21]/85 via-[#071a21]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
                     aria-hidden="true"
                   >
-                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#040624] text-[13.5px] font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#071a21] text-[13.5px] font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                       <span>View Repository</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
                 </div>
 
-                <div className="flex-1 w-full bg-[#ffd400] px-5 py-4 text-[#040624] transition-colors group-hover:bg-[#ffe033] flex flex-col justify-between">
+                <div className="flex-1 w-full bg-[#fbbf24] px-5 py-4 text-[#071a21] transition-colors group-hover:bg-[#fcd34d] flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <h3 className="text-[19px] font-extrabold tracking-tight leading-snug truncate">
                         {project.title}
                       </h3>
-                      <span className="text-[12px] font-semibold text-[#040624]/75 font-mono tabular-nums shrink-0">
+                      <span className="text-[12px] font-semibold text-[#071a21]/75 font-mono tabular-nums shrink-0">
                         {project.year}
                       </span>
                     </div>
-                    <p className="mt-1 text-[13px] font-semibold text-[#040624]/75">
+                    <p className="mt-1 text-[13px] font-semibold text-[#071a21]/80">
                       {project.categoryLabel}
                     </p>
-                    <p className="mt-2 text-[13.5px] font-medium text-[#040624]/90 leading-snug line-clamp-2">
+                    <p className="mt-2 text-[13.5px] font-medium text-[#071a21]/90 leading-snug line-clamp-2">
                       {project.shortDescription}
                     </p>
                   </div>
@@ -182,7 +182,7 @@ export function Projects() {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/10 hover:bg-[#ffcc00] text-white hover:text-[#040624] border border-white/15 hover:border-[#ffcc00] text-[14.5px] font-semibold transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0f766e] hover:bg-[#fbbf24] text-white hover:text-[#071a21] text-[14.5px] font-semibold transition-colors whitespace-nowrap shadow-[0_10px_24px_rgba(15,118,110,0.28)]"
           >
             <SocialGlyph id="github" className="w-4 h-4" />
             <span>View All Repositories on GitHub</span>
@@ -200,7 +200,7 @@ export function Projects() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 bg-[#040624]/85 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center overflow-y-auto"
+            className="fixed inset-0 z-50 bg-[#071a21]/85 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -211,18 +211,18 @@ export function Projects() {
               exit={{ opacity: 0, scale: 0.94, y: 20 }}
               transition={{ type: 'spring', stiffness: 360, damping: 30 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl bg-white text-[#0b1230] rounded-2xl overflow-hidden shadow-2xl my-auto"
+              className="relative w-full max-w-3xl bg-white text-[#071a21] rounded-2xl overflow-hidden shadow-2xl my-auto"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#040624]/80 hover:bg-[#040624] text-white inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcc00]"
+                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#071a21]/85 hover:bg-[#071a21] text-white inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fbbf24]"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="aspect-[16/8.5] bg-[#0c1038] overflow-hidden">
+              <div className="aspect-[16/8.5] bg-[#0c2932] overflow-hidden">
                 <img
                   src={selected.image}
                   alt={selected.title}
@@ -232,7 +232,7 @@ export function Projects() {
               </div>
 
               <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#4b5575]">
+                <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#456068]">
                   <span>{selected.categoryLabel}</span>
                   <span aria-hidden="true">·</span>
                   <span className="font-mono tabular-nums">{selected.year}</span>
@@ -240,31 +240,31 @@ export function Projects() {
 
                 <h3
                   id="project-modal-title"
-                  className="mt-1.5 text-[26px] sm:text-[30px] font-extrabold text-[#0b1230] tracking-tight"
+                  className="mt-1.5 text-[26px] sm:text-[30px] font-extrabold text-[#071a21] tracking-tight"
                 >
                   {selected.title}
                 </h3>
 
-                <p className="mt-3 text-[15px] leading-relaxed text-[#27304f]">
+                <p className="mt-3 text-[15px] leading-relaxed text-[#284049]">
                   {selected.fullDescription}
                 </p>
 
                 <div className="mt-5">
-                  <h4 className="text-[13px] font-semibold text-[#0b1230] mb-2">
+                  <h4 className="text-[13px] font-semibold text-[#071a21] mb-2">
                     Key Highlights
                   </h4>
-                  <ul className="space-y-1.5 text-[14.5px] text-[#333e60]">
+                  <ul className="space-y-1.5 text-[14.5px] text-[#284049]">
                     {selected.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#2706c4] shrink-0" aria-hidden="true" />
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0" aria-hidden="true" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                  <p className="text-[13.5px] font-medium text-[#4b5575]">
+                <div className="mt-5 pt-4 border-t border-teal-900/12 flex flex-wrap items-center justify-between gap-4">
+                  <p className="text-[13.5px] font-medium text-[#456068]">
                     {selected.stack.join(' · ')}
                   </p>
 
@@ -273,7 +273,7 @@ export function Projects() {
                       href={selected.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2706c4] hover:bg-[#1d0498] text-white text-[14px] font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0f766e] hover:bg-[#0b5e58] text-white text-[14px] font-semibold transition-colors"
                     >
                       <Code2 className="w-4 h-4" />
                       <span>Open on GitHub</span>

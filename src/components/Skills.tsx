@@ -22,7 +22,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="bg-gradient-to-b from-[#4509a8] via-[#38078b] to-[#2d0475] py-20 lg:py-24 text-white"
+      className="bg-gradient-to-b from-[#0f5257] via-[#0b3d42] to-[#07292d] py-20 lg:py-24 text-white"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
@@ -35,14 +35,14 @@ export function Skills() {
           <div className="flex items-center justify-center gap-3">
             <Code2 className="w-8 h-8 text-white" strokeWidth={2.4} />
             <h2 className="text-[clamp(1.9rem,3.4vw,2.5rem)] font-extrabold tracking-tight text-white">
-              Skills &amp; <span className="text-[#ffcc00]">Abilities</span>
+              Skills &amp; <span className="text-[#fbbf24]">Abilities</span>
             </h2>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter skills by domain"
-            className="mt-7 inline-flex flex-wrap justify-center items-center gap-1 p-1.5 rounded-xl bg-[#210256]/80 border border-white/10"
+            className="mt-7 inline-flex flex-wrap justify-center items-center gap-1 p-1.5 rounded-xl bg-[#051c20]/80 border border-white/10"
           >
             {FILTER_TABS.map((tab) => {
               const active = activeFilter === tab.id;
@@ -53,15 +53,15 @@ export function Skills() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative px-4 py-2 text-[13.5px] font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcc00] ${
-                    active ? 'text-[#0b0726]' : 'text-white/85 hover:text-white'
+                  className={`relative px-4 py-2 text-[13.5px] font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fbbf24] ${
+                    active ? 'text-[#071a21]' : 'text-white/85 hover:text-white'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="skill-filter-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 bg-[#ffcc00] rounded-lg"
+                      className="absolute inset-0 bg-[#fbbf24] rounded-lg"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -73,7 +73,7 @@ export function Skills() {
 
         <motion.div
           layout
-          className="mt-10 rounded-2xl bg-[#1e034d]/65 p-5 sm:p-7 border border-white/10 shadow-[0_24px_60px_rgba(10,2,30,0.35)]"
+          className="mt-10 rounded-2xl bg-[#051c20]/60 p-5 sm:p-7 border border-white/10 shadow-[0_24px_60px_rgba(3,18,22,0.4)]"
         >
           <motion.div
             layout
@@ -93,7 +93,7 @@ export function Skills() {
                     ease: [0.16, 1, 0.3, 1],
                   }}
                   whileHover={{ y: -6, scale: 1.03 }}
-                  className="group relative flex flex-col items-center justify-center text-center rounded-xl bg-[#07031c] px-3 py-6 min-h-[132px] border border-white/5 hover:border-[#ffcc00]/45 shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition-colors"
+                  className="group relative flex flex-col items-center justify-center text-center rounded-xl bg-[#071a21] px-3 py-6 min-h-[132px] border border-white/8 hover:border-[#fbbf24]/60 shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition-colors"
                 >
                   <div className="transition-transform duration-200 group-hover:scale-110">
                     <SkillIcon id={skill.id} />
@@ -101,7 +101,7 @@ export function Skills() {
                   <span className="mt-3 text-[14.5px] font-semibold text-white tracking-wide leading-tight">
                     {skill.name}
                   </span>
-                  <span className="mt-1 text-[11.5px] text-white/60 leading-snug opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <span className="mt-1 text-[11.5px] text-white/65 leading-snug opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     {skill.focus}
                   </span>
                 </motion.div>

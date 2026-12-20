@@ -18,7 +18,7 @@ import { Skills } from './components/Skills';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#f8f9fc] text-[#0b1230]">
+      <div className="min-h-screen flex flex-col bg-[#f4f7f8] text-[#071a21]">
         <Navbar />
         <main className="flex-1">
           <Hero />

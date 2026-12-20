@@ -1,3 +1,12 @@
+import heroAvatarImg from '../assets/images/hero_creative_avatar_1797779332372.jpg';
+import aboutWorkspaceImg from '../assets/images/about_creative_portrait_1797779334433.jpg';
+import eduModernCampusImg from '../assets/images/edu_modern_campus_1797779334761.jpg';
+import eduHeritageArchImg from '../assets/images/edu_heritage_arch_1797779335324.jpg';
+import repoCodeFaceImg from '../assets/images/repo_codeface_1797779736177.jpg';
+import repoFrame6Img from '../assets/images/repo_frame6_1797779739752.jpg';
+import repoRecipeRadarImg from '../assets/images/repo_reciperadar_1797779739313.jpg';
+import repoSupplioImg from '../assets/images/repo_supplio_1797780215722.jpg';
+
 export type SkillCategory = 'all' | 'data' | 'fullstack' | 'tools';
 
 export interface SkillItem {
@@ -56,9 +65,9 @@ export const PROFILE = {
   phone: '+91 8272986795',
   location: 'Singur, West Bengal, India',
   githubUrl: 'https://github.com/Somu5coder?tab=repositories',
-  avatarUrl: '/src/assets/images/hero_creative_avatar_1797779332372.jpg',
-  portraitUrl: '/src/assets/images/about_creative_portrait_1797779334433.jpg',
-  contactIllustrationUrl: '/assets/portfolio/contact_illustration.png',
+  avatarUrl: heroAvatarImg,
+  portraitUrl: aboutWorkspaceImg,
+  contactIllustrationUrl: './assets/portfolio/contact_illustration.png',
   typingRoles: [
     'Full-Stack Engineering',
     'Web Development',
@@ -132,7 +141,7 @@ export const EDUCATION: EducationItem[] = [
     shortCode: 'MU',
     period: '2024 - 2027',
     status: 'Pursuing',
-    image: '/src/assets/images/edu_modern_campus_1797779334761.jpg',
+    image: eduModernCampusImg,
     highlights: 'Studying software engineering, data structures, databases, web technologies, and full-stack application development at Marwadi University.',
   },
   {
@@ -142,7 +151,7 @@ export const EDUCATION: EducationItem[] = [
     shortCode: 'Singur, West Bengal',
     period: 'Completed',
     status: 'CISCE (ICSE & ISC)',
-    image: '/src/assets/images/edu_heritage_arch_1797779335324.jpg',
+    image: eduHeritageArchImg,
     highlights: 'Completed schooling at Jogamaya Memorial Institute, Singur, Hooghly, building strong fundamentals in mathematics, computing, and structured problem solving.',
   },
 ];
@@ -163,7 +172,7 @@ export const PROJECTS: ProjectItem[] = [
       'Zero external framework overhead with clean PHP PDO database layer',
       'Containerized deployment ready via Dockerfile and Render configuration',
     ],
-    image: '/src/assets/images/repo_codeface_1797779736177.jpg',
+    image: repoCodeFaceImg,
     githubUrl: 'https://github.com/Somu5coder/CodeFace',
     liveUrl: 'https://github.com/Somu5coder/CodeFace',
     featured: true,
@@ -183,7 +192,7 @@ export const PROJECTS: ProjectItem[] = [
       'In-browser video preview, scene pacing, and direct export workflow',
       'Clean responsive dark studio interface optimized for creative editing',
     ],
-    image: '/src/assets/images/repo_frame6_1797779739752.jpg',
+    image: repoFrame6Img,
     githubUrl: 'https://github.com/Somu5coder/Frame6',
     liveUrl: 'https://github.com/Somu5coder/Frame6',
   },
@@ -202,7 +211,7 @@ export const PROJECTS: ProjectItem[] = [
       'Built-in calorie calculator, activity history, and weekly meal planner',
       'Dark mode support alongside email/password and 6-digit OTP security',
     ],
-    image: '/src/assets/images/repo_reciperadar_1797779739313.jpg',
+    image: repoRecipeRadarImg,
     githubUrl: 'https://github.com/Somu5coder/ReceipeRadar',
     liveUrl: 'https://github.com/Somu5coder/ReceipeRadar',
   },
@@ -220,7 +229,7 @@ export const PROJECTS: ProjectItem[] = [
       'Clean responsive dashboard designed for quick operational visibility',
       'Structured backend architecture built for reliability and growth',
     ],
-    image: '/src/assets/images/repo_supplio_1797780215722.jpg',
+    image: repoSupplioImg,
     githubUrl: 'https://github.com/Somu5coder/supplio',
     liveUrl: 'https://github.com/Somu5coder/supplio',
   },

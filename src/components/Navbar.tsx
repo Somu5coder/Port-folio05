@@ -55,13 +55,13 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_20px_rgba(11,18,48,0.05)]'
-          : 'bg-white/90 backdrop-blur-sm border-b border-slate-200/60'
+          ? 'bg-white/95 backdrop-blur-md border-b border-teal-900/10 shadow-[0_4px_20px_rgba(7,26,33,0.06)]'
+          : 'bg-white/90 backdrop-blur-sm border-b border-teal-900/8'
       }`}
     >
       <motion.div
         style={{ scaleX }}
-        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#2706c4]"
+        className="absolute bottom-0 left-0 right-0 h-[2.5px] origin-left bg-gradient-to-r from-[#0f766e] via-[#14b8a6] to-[#f59e0b]"
         aria-hidden="true"
       />
 
@@ -72,9 +72,9 @@ export function Navbar() {
             e.preventDefault();
             scrollTo('home');
           }}
-          className="inline-flex items-center gap-2 text-[19px] font-bold tracking-tight text-[#0b1230] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2706c4] rounded-md"
+          className="inline-flex items-center gap-2 text-[19px] font-bold tracking-tight text-[#071a21] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f766e] rounded-md"
         >
-          <BrandHexIcon className="w-6 h-6 text-[#0b1230]" />
+          <BrandHexIcon className="w-6 h-6 text-[#0f766e]" />
           <span>Somu</span>
         </a>
 
@@ -89,8 +89,8 @@ export function Navbar() {
                   e.preventDefault();
                   scrollTo(item.id);
                 }}
-                className={`relative py-1.5 text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2706c4] rounded-sm ${
-                  isActive ? 'text-[#2706c4]' : 'text-[#232b4a] hover:text-[#2706c4]'
+                className={`relative py-1.5 text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f766e] rounded-sm ${
+                  isActive ? 'text-[#0f766e]' : 'text-[#1c3b45] hover:text-[#0f766e]'
                 }`}
               >
                 {item.label}
@@ -98,7 +98,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#2706c4] rounded-full"
+                    className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#0f766e] rounded-full"
                   />
                 )}
               </a>
@@ -113,7 +113,7 @@ export function Navbar() {
               e.preventDefault();
               scrollTo('contact');
             }}
-            className="hidden md:inline-flex items-center justify-center px-5 py-2 text-[14px] font-semibold text-white bg-[#2706c4] hover:bg-[#1d0498] rounded-full transition-colors whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(39,6,196,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2706c4]"
+            className="hidden md:inline-flex items-center justify-center px-5 py-2 text-[14px] font-semibold text-white bg-[#0f766e] hover:bg-[#0b5e58] rounded-full transition-colors whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(15,118,110,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0f766e]"
           >
             Contact
           </a>
@@ -121,7 +121,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#0b1230] hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2706c4]"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#071a21] hover:bg-[#e6eff1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f766e]"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -137,7 +137,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden bg-white border-t border-slate-200 px-5 py-4 shadow-lg"
+            className="md:hidden bg-white border-t border-teal-900/10 px-5 py-4 shadow-lg"
             aria-label="Mobile navigation"
           >
             <div className="flex flex-col gap-1">
@@ -151,8 +151,8 @@ export function Navbar() {
                   }}
                   className={`px-3 py-2.5 rounded-lg text-[15px] font-medium transition-colors ${
                     activeSection === item.id
-                      ? 'bg-[#edf1fa] text-[#2706c4]'
-                      : 'text-[#0b1230] hover:bg-slate-50'
+                      ? 'bg-[#e6eff1] text-[#0f766e]'
+                      : 'text-[#071a21] hover:bg-[#f4f7f8]'
                   }`}
                 >
                   {item.label}
@@ -164,7 +164,7 @@ export function Navbar() {
                   e.preventDefault();
                   scrollTo('contact');
                 }}
-                className="mt-2 px-4 py-2.5 text-center rounded-lg text-[15px] font-semibold text-white bg-[#2706c4] hover:bg-[#1d0498] transition-colors"
+                className="mt-2 px-4 py-2.5 text-center rounded-lg text-[15px] font-semibold text-white bg-[#0f766e] hover:bg-[#0b5e58] transition-colors"
               >
                 Contact
               </a>

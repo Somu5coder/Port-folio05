@@ -67,7 +67,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative bg-[#f8f9fc] overflow-hidden"
+      className="relative bg-[#f4f7f8] overflow-hidden"
     >
       <div className="relative min-h-[calc(100svh-64px)] max-h-[820px] flex items-center">
         <ParticleCanvas />
@@ -78,24 +78,24 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(2.45rem,5vw,3.95rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0b1230]"
+              className="text-[clamp(2.45rem,5vw,3.95rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#071a21]"
             >
               Hi There,
               <br />
               I&apos;m {PROFILE.firstName}{' '}
-              <span className="text-[#f57c00] inline-block">{PROFILE.lastName}</span>
+              <span className="text-[#0f766e] inline-block">{PROFILE.lastName}</span>
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 text-[clamp(1.2rem,2.3vw,1.65rem)] font-semibold text-[#0b1230] min-h-[2.2rem]"
+              className="mt-5 text-[clamp(1.2rem,2.3vw,1.65rem)] font-semibold text-[#071a21] min-h-[2.2rem]"
             >
               I Am Into{' '}
-              <span className="text-[#991b1b] font-bold">
+              <span className="text-[#c2410c] font-bold">
                 {displayed}
-                <span className="typing-cursor inline-block w-[2px] h-[1.1em] bg-[#991b1b] ml-0.5 align-middle" aria-hidden="true" />
+                <span className="typing-cursor inline-block w-[2px] h-[1.1em] bg-[#c2410c] ml-0.5 align-middle" aria-hidden="true" />
               </span>
             </motion.p>
 
@@ -110,7 +110,7 @@ export function Hero() {
                 onClick={scrollToAbout}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#2706c4] hover:bg-[#1d0498] text-white text-[15px] font-semibold shadow-[0_12px_28px_rgba(39,6,196,0.28)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2706c4]"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0f766e] hover:bg-[#0b5e58] text-white text-[15px] font-semibold shadow-[0_12px_28px_rgba(15,118,110,0.3)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0f766e]"
               >
                 <span>About Me</span>
                 <ArrowDownCircle className="w-4 h-4" />
@@ -133,7 +133,7 @@ export function Hero() {
                   title={social.label}
                   whileHover={{ y: -3, scale: 1.08 }}
                   whileTap={{ scale: 0.94 }}
-                  className="w-10 h-10 rounded-full bg-[#0b0d17] text-[#e0f2fe] hover:bg-[#2706c4] hover:text-white inline-flex items-center justify-center transition-colors shadow-[0_4px_12px_rgba(11,13,23,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2706c4]"
+                  className="w-10 h-10 rounded-full bg-[#071a21] text-[#e6eff1] hover:bg-[#0f766e] hover:text-white inline-flex items-center justify-center transition-colors shadow-[0_4px_12px_rgba(7,26,33,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0f766e]"
                 >
                   <SocialGlyph id={social.id} className="w-4 h-4" />
                 </motion.a>
@@ -155,7 +155,7 @@ export function Hero() {
             >
               <motion.div
                 style={{ rotateX, rotateY }}
-                className="animate-float relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[370px] lg:h-[370px] rounded-full bg-[#ffcc00] shadow-[0_24px_55px_rgba(11,18,48,0.16)] overflow-hidden ring-4 ring-white/80"
+                className="animate-float relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[370px] lg:h-[370px] rounded-full bg-[#fbbf24] shadow-[0_24px_55px_rgba(7,26,33,0.18)] overflow-hidden ring-4 ring-white/90"
               >
                 <img
                   src={PROFILE.avatarUrl}
@@ -170,12 +170,12 @@ export function Hero() {
       </div>
 
       {/* Subtle kinetic marquee ribbon divider */}
-      <div className="marquee-wrapper border-y border-slate-200/80 bg-white py-3.5 overflow-hidden select-none" aria-hidden="true">
-        <div className="marquee-track flex items-center gap-8 text-[13px] font-medium tracking-wide text-[#4b5575]">
+      <div className="marquee-wrapper border-y border-teal-900/10 bg-[#071a21] py-3.5 overflow-hidden select-none" aria-hidden="true">
+        <div className="marquee-track flex items-center gap-8 text-[13px] font-medium tracking-wide text-[#d4e7ea]">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
             <span key={`${item}-${idx}`} className="inline-flex items-center gap-8 whitespace-nowrap">
               <span>{item}</span>
-              <span className="text-[#f57c00] font-bold">·</span>
+              <span className="text-[#fbbf24] font-bold">·</span>
             </span>
           ))}
         </div>

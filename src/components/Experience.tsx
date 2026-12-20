@@ -22,7 +22,7 @@ export function Experience() {
   };
 
   return (
-    <section id="experience" className="bg-[#f8f9fc] py-20 lg:py-24 overflow-hidden">
+    <section id="experience" className="bg-[#f4f7f8] py-20 lg:py-24 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -31,9 +31,9 @@ export function Experience() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="flex items-center justify-center gap-3 mb-14"
         >
-          <Briefcase className="w-8 h-8 text-[#0b1230]" strokeWidth={2.3} />
-          <h2 className="text-[clamp(1.9rem,3.4vw,2.5rem)] font-extrabold tracking-tight text-[#0b1230]">
-            Experience
+          <Briefcase className="w-8 h-8 text-[#071a21]" strokeWidth={2.3} />
+          <h2 className="text-[clamp(1.9rem,3.4vw,2.5rem)] font-extrabold tracking-tight text-[#071a21]">
+            My <span className="text-[#0f766e]">Experience</span>
           </h2>
         </motion.div>
 
@@ -41,21 +41,21 @@ export function Experience() {
           {EXPERIENCES.length > 1 && (
             <>
               <div
-                className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-slate-200 rounded-full"
+                className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-teal-900/15 rounded-full"
                 aria-hidden="true"
               />
               <div
-                className="md:hidden absolute left-[21px] top-0 bottom-0 w-[4px] bg-slate-200 rounded-full"
+                className="md:hidden absolute left-[21px] top-0 bottom-0 w-[4px] bg-teal-900/15 rounded-full"
                 aria-hidden="true"
               />
               <motion.div
                 style={{ scaleY: spineScale }}
-                className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-[#0b0e38] origin-top rounded-full"
+                className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-[#0b3d42] origin-top rounded-full"
                 aria-hidden="true"
               />
               <motion.div
                 style={{ scaleY: spineScale }}
-                className="md:hidden absolute left-[21px] top-0 bottom-0 w-[4px] bg-[#0b0e38] origin-top rounded-full"
+                className="md:hidden absolute left-[21px] top-0 bottom-0 w-[4px] bg-[#0b3d42] origin-top rounded-full"
                 aria-hidden="true"
               />
             </>
@@ -89,7 +89,7 @@ export function Experience() {
                         damping: 22,
                         delay: Math.min(idx * 0.05, 0.2),
                       }}
-                      className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-5 md:top-1/2 md:-translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border-[3px] border-[#f97316] shadow-md flex items-center justify-center text-[#0b1230]"
+                      className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-5 md:top-1/2 md:-translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border-[3px] border-[#fbbf24] shadow-md flex items-center justify-center text-[#071a21]"
                       aria-hidden="true"
                     >
                       <Briefcase className="w-4 h-4" strokeWidth={2.5} />
@@ -118,12 +118,12 @@ export function Experience() {
                       type="button"
                       onClick={() => toggleItem(exp.id)}
                       aria-expanded={isOpen}
-                      className="group relative w-full text-left bg-[#f58a07] hover:bg-[#ea7f00] text-[#0b1230] rounded-xl px-6 py-5 shadow-[0_10px_26px_rgba(245,138,7,0.22)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2706c4]"
+                      className="group relative w-full text-left bg-[#0d5c63] hover:bg-[#0a4a50] text-white rounded-xl px-6 py-5 shadow-[0_12px_28px_rgba(13,92,99,0.22)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0f766e]"
                     >
                       {!isSingle && (
                         <span
                           aria-hidden="true"
-                          className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#f58a07] group-hover:bg-[#ea7f00] rotate-45 transition-colors ${
+                          className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[#0d5c63] group-hover:bg-[#0a4a50] rotate-45 transition-colors ${
                             isLeft ? '-right-1.5' : '-left-1.5'
                           }`}
                         />
@@ -131,13 +131,13 @@ export function Experience() {
 
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <h3 className="text-[20px] sm:text-[22px] font-extrabold text-[#0b1230] tracking-tight leading-snug">
+                          <h3 className="text-[20px] sm:text-[22px] font-extrabold text-white tracking-tight leading-snug">
                             {exp.organization}
                           </h3>
-                          <p className="mt-0.5 text-[15.5px] font-bold text-[#14172b]">
+                          <p className="mt-0.5 text-[15.5px] font-bold text-[#fbbf24]">
                             {exp.role}
                           </p>
-                          <p className="mt-1 text-[13.5px] font-medium text-[#1e1b2e]/85 tabular-nums">
+                          <p className="mt-1 text-[13.5px] font-medium text-[#d4e7ea] tabular-nums">
                             {exp.period}
                             <span className="mx-1.5" aria-hidden="true">·</span>
                             {exp.location}
@@ -145,7 +145,7 @@ export function Experience() {
                         </div>
 
                         <ChevronDown
-                          className={`w-5 h-5 text-[#0b1230]/75 shrink-0 mt-1 transition-transform duration-200 ${
+                          className={`w-5 h-5 text-white/80 shrink-0 mt-1 transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />
@@ -160,12 +160,12 @@ export function Experience() {
                             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                             className="overflow-hidden"
                           >
-                            <div className="pt-3.5 mt-3.5 border-t border-[#0b1230]/15 text-[14px] text-[#0b1230]/90 leading-relaxed">
+                            <div className="pt-3.5 mt-3.5 border-t border-white/15 text-[14px] text-white/90 leading-relaxed">
                               <p className="font-medium">{exp.summary}</p>
                               <ul className="mt-2.5 space-y-1.5">
                                 {exp.highlights.map((bullet) => (
                                   <li key={bullet} className="flex items-start gap-2">
-                                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0b1230]/70 shrink-0" aria-hidden="true" />
+                                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#fbbf24] shrink-0" aria-hidden="true" />
                                     <span>{bullet}</span>
                                   </li>
                                 ))}

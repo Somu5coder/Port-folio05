@@ -82,7 +82,7 @@ export function ParticleCanvas() {
           const dist = Math.hypot(dx, dy);
           if (dist < 150) {
             const alpha = (1 - dist / 150) * 0.24;
-            ctx.strokeStyle = `rgba(38, 43, 68, ${alpha})`;
+            ctx.strokeStyle = `rgba(11, 61, 66, ${alpha})`;
             ctx.lineWidth = 0.9;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -96,9 +96,9 @@ export function ParticleCanvas() {
           const dy = p.y - pointer.y;
           const dist = Math.hypot(dx, dy);
           if (dist < 175) {
-            const alpha = (1 - dist / 175) * 0.34;
-            ctx.strokeStyle = `rgba(39, 6, 196, ${alpha})`;
-            ctx.lineWidth = 1.05;
+            const alpha = (1 - dist / 175) * 0.4;
+            ctx.strokeStyle = `rgba(15, 118, 110, ${alpha})`;
+            ctx.lineWidth = 1.1;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -106,7 +106,7 @@ export function ParticleCanvas() {
           }
         }
 
-        ctx.fillStyle = 'rgba(32, 36, 56, 0.56)';
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.55)';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
