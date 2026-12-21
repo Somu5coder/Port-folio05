@@ -1,36 +1,29 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import { MotionConfig } from 'framer-motion';
 import { About } from './components/About';
+import { CommitLog } from './components/CommitLog';
 import { Contact } from './components/Contact';
-import { Education } from './components/Education';
-import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { JourneyFlow } from './components/JourneyFlow';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
-import { ScrollToTop } from './components/ScrollToTop';
 import { Skills } from './components/Skills';
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#f4f7f8] text-[#071a21]">
+      <div className="min-h-screen flex flex-col bg-white text-[#0a0a0a]">
         <Navbar />
-        <main className="flex-1">
+        <main id="main" className="flex-1">
           <Hero />
           <About />
-          <Skills />
-          <Education />
+          <JourneyFlow />
+          <CommitLog />
           <Projects />
-          <Experience />
+          <Skills />
           <Contact />
         </main>
         <Footer />
-        <ScrollToTop />
       </div>
     </MotionConfig>
   );

@@ -4,17 +4,17 @@
 
 **Software Developer · Full-Stack Engineer · BCA Student**
 
-An interactive, animated personal portfolio showcasing my projects, skills, education, and experience—crafted with a **Deep Teal, Abyssal Slate, Mineral Mist & Warm Gold** theme and deployed automatically to **GitHub Pages**.
+An interactive, editorial personal portfolio showcasing my projects, animated Education & Experience flow, live GitHub activity, skills, and contact—crafted in a crisp **White & Black monochrome** palette (`Fraunces`, `DM Sans`, and `JetBrains Mono`) and deployed automatically to **GitHub Pages**.
 
 <p>
   <a href="https://somu5coder.github.io/PortFolio/">
-    <img src="https://img.shields.io/badge/Live_Portfolio-somu5coder.github.io-0f766e?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Portfolio" />
+    <img src="https://img.shields.io/badge/Live_Portfolio-somu5coder.github.io-0a0a0a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Portfolio" />
   </a>
   <a href="https://github.com/Somu5coder">
-    <img src="https://img.shields.io/badge/GitHub-Somu5coder-071a21?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
+    <img src="https://img.shields.io/badge/GitHub-Somu5coder-262626?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
   </a>
   <a href="mailto:somumaity05@gmail.com">
-    <img src="https://img.shields.io/badge/Email-somumaity05%40gmail.com-ea580c?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Somu Maity" />
+    <img src="https://img.shields.io/badge/Email-somumaity05%40gmail.com-404040?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Somu Maity" />
   </a>
 </p>
 
@@ -33,15 +33,12 @@ An interactive, animated personal portfolio showcasing my projects, skills, educ
 
 ## Highlights & Features
 
-- **Interactive Hero & Constellation Canvas** — Cursor-reactive HTML5 `<canvas>` particle network, typing role cycler, magnetic 3D-tilt avatar card, and continuous marquee ribbon.
-- **Refined Visual System** — Deep Teal (`#0f766e`), Abyssal Slate (`#071a21`), Mineral Mist (`#e6eff1`), and Warm Gold (`#fbbf24`) palette with `Plus Jakarta Sans`, `DM Sans`, and `JetBrains Mono` typography.
-- **Sticky Navigation & Scroll Progress** — Active section underline indicator, gradient scroll progress bar, responsive mobile drawer, and smooth scroll-to-top control.
-- **Filterable Skills & Abilities** — 14 core technologies organized across `Data & BI`, `Full-Stack`, and `Tools` with animated category filtering.
-- **Featured Projects Showcase** — Responsive 2×2 project grid with category filters and a spring-animated detail modal featuring stack tags, highlights, and direct GitHub links (supports keyboard `ESC` and backdrop close).
-- **Scroll-Linked Experience Timeline** — Animated vertical spine with expandable milestone cards.
-- **About, Education & Validated Contact Form** — One-click copyable email address, quick stats strip, institution cards, and a validated contact form with confirmation feedback.
-- **Accessible Motion** — Wrapped in Framer Motion's `<MotionConfig reducedMotion="user">` to respect system reduced-motion preferences.
-- **GitHub Pages Ready** — Relative asset base (`base: './'`), `.nojekyll` bypass, bundled ES-imported images, and automated Bun CI/CD deployment.
+- **Monochrome White & Black Editorial Design** — Crisp pure white canvas (`#ffffff` & `#fafafa`), pure black typography and motion graphics (`#0a0a0a`), and paired `Fraunces` italic serif, `DM Sans`, and `JetBrains Mono` fonts.
+- **Arch-Framed Coder Hero & Black Orbital Animations** — Monochrome studio computer/coder photograph inside a rotating conic-border arch frame, animated black SVG orbital rings, pointer spotlight, and continuous marquee ticker.
+- **Animated Education & Experience Flow** — Scroll-linked vertical ink flow line with alternating expandable cards covering **SkillMe** (Flutter Developer Intern), **Marwadi University** (BCA 2024–2027), and **Jogamaya Memorial Institute**.
+- **Live GitHub Contribution Heatmap** — Fetches real daily contribution history for `@Somu5coder` with `Full year / 6 months / 90 days` range filters, live stats, and monochrome white-to-black squares.
+- **Alternating Project Case Studies** — Custom animated monochrome SVG/CSS visuals for **CodeFace**, **Frame6**, **RecipeRadar**, and **Supplio** with expandable case study drawers and direct GitHub links.
+- **Skills Panels & Validated Contact Section** — Categorized skill panels with a high-contrast black focus card, copy-email button, social directory, and collapsible validated message form.
 
 ---
 
@@ -72,13 +69,17 @@ An interactive, animated personal portfolio showcasing my projects, skills, educ
 
 ---
 
-## Skills & Technologies
+## Skills & Toolkit
 
-| Domain | Technologies |
+| Category | Technologies |
 | --- | --- |
-| **Data & BI** | Python, NumPy, Pandas, Matplotlib, Seaborn, SQL, Power BI, Tableau |
-| **Full-Stack** | React JS, Node JS, MongoDB, MySQL |
-| **Tools & Workspaces** | Jupyter Notebook, Google Colab |
+| **01 Languages** | Python, Java, C, C#, PHP |
+| **02 Frontend & Web** | HTML, CSS, JavaScript |
+| **03 Frameworks** | Flask, Laravel |
+| **04 Application Development** | Flutter, Kotlin |
+| **05 Data** | MySQL, SQLite3, DBMS |
+| **06 Project Work** | Academic projects, Personal projects |
+| **07 Areas of Interest** | Frontend / Backend / Application development / Database management |
 
 ---
 

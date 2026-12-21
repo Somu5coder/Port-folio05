@@ -1,208 +1,244 @@
-import React, { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  CheckCircle2,
-  Headset,
-  Mail,
-  MessageSquare,
-  Phone,
-  Send,
-  User,
-} from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-interface FormState {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-}
-
 export function Contact() {
-  const [form, setForm] = useState<FormState>({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-  });
-  const [submittedName, setSubmittedName] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      setError('Please enter your name, email address, and message.');
+    if (!name.trim() || !email.includes('@') || message.trim().length < 8) {
+      setError('Please enter your name, a valid email address, and a brief message.');
       return;
     }
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
-    if (!emailOk) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-
     setError(null);
-    setSubmittedName(form.name.trim());
-    setForm({ name: '', email: '', phone: '', message: '' });
+    setSent(true);
+    setName('');
+    setEmail('');
+    setMessage('');
   };
 
   return (
-    <section id="contact" className="bg-[#e6eff1] py-20 lg:py-24">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="relative py-28 sm:py-36 overflow-hidden bg-white"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 w-[900px] h-[520px] opacity-60"
+        style={{
+          background:
+            'radial-gradient(closest-side, rgba(29, 78, 216, 0.08), rgba(13, 148, 136, 0.06) 45%, transparent 72%)',
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8">
+        <p className="font-mono text-xs text-[#64748b] flex items-center gap-3 mb-6">
+          <span className="text-[#0f766e] font-semibold tabular-nums">05</span>
+          <span>Contact</span>
+        </p>
+
+        <motion.h2
+          id="contact-title"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center justify-center gap-3 mb-12"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display font-light text-[clamp(2.8rem,6.5vw,5.8rem)] leading-[0.96] tracking-[-0.04em] text-[#0f172a] max-w-4xl"
         >
-          <Headset className="w-8 h-8 text-[#071a21]" strokeWidth={2.3} />
-          <h2 className="text-[clamp(1.9rem,3.4vw,2.5rem)] font-extrabold tracking-tight text-[#071a21]">
-            Get In <span className="text-[#0f766e]">Touch</span>
-          </h2>
-        </motion.div>
+          Let’s build
+          <br />
+          something{' '}
+          <em className="font-display-italic text-[#0f766e]">worth</em>
+          <br />
+          <em className="font-display-italic hero-gradient-text pr-2">shipping.</em>
+        </motion.h2>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-white rounded-2xl p-6 sm:p-10 shadow-[0_14px_40px_rgba(7,26,33,0.08)] border border-teal-900/10"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 flex justify-center">
-              <motion.img
-                src={PROFILE.contactIllustrationUrl}
-                alt="Illustration representing direct communication and mentorship"
-                referrerPolicy="no-referrer"
-                initial={{ opacity: 0, scale: 0.94 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-[380px] h-auto object-contain select-none"
-              />
-            </div>
+        <p className="mt-8 text-base sm:text-lg text-[#475569] max-w-[42ch] leading-[1.62]">
+          Open to internships, full-stack collaborations, and meaningful software projects.
+        </p>
 
-            <div className="lg:col-span-6">
-              <AnimatePresence mode="wait">
-                {submittedName ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.95, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.25 }}
-                    className="rounded-xl bg-[#e6f5f3] border border-teal-200 p-7 text-center"
-                  >
-                    <CheckCircle2 className="w-12 h-12 text-[#0f766e] mx-auto mb-3" />
-                    <h3 className="text-[20px] font-bold text-[#071a21]">
-                      Message Ready, {submittedName}!
-                    </h3>
-                    <p className="mt-2 text-[14.5px] text-[#284049] leading-relaxed">
-                      Thanks for reaching out. You can also connect directly at{' '}
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-gradient-to-r from-[#0f172a] via-[#1d4ed8] to-[#0f766e] text-white text-sm font-medium hover:shadow-[0_14px_28px_-12px_rgba(29,78,216,0.55)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
+          >
+            <Mail className="w-4 h-4" />
+            <span>{PROFILE.email}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#cbd5e1] bg-white text-[#0f172a] text-sm font-medium hover:border-[#1d4ed8] hover:text-[#1d4ed8] hover:bg-[#f2f5fa] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            {copied ? (
+              <>
+                <Check className="w-4 h-4 text-[#0f766e]" />
+                <span className="text-[#0f766e]">Copied email</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-4 h-4 text-[#1d4ed8]" />
+                <span>Copy email</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setShowForm((prev) => !prev);
+              setSent(false);
+            }}
+            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg text-sm font-mono text-[#334155] hover:text-[#0f766e] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Send className="w-3.5 h-3.5 text-[#0f766e]" />
+            <span>{showForm ? 'Hide message form' : 'Write a message'}</span>
+          </button>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {showForm && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="mt-10 max-w-xl rounded-2xl border border-black/14 bg-white p-6 sm:p-7 space-y-5 shadow-[0_24px_60px_-34px_rgba(0,0,0,0.16)]"
+              >
+                {sent ? (
+                  <div className="space-y-2 py-4">
+                    <p className="font-display text-2xl font-light text-black">
+                      Message received locally.
+                    </p>
+                    <p className="text-sm text-[#4a4a4a]">
+                      To reach me directly right away, email{' '}
                       <a
                         href={`mailto:${PROFILE.email}`}
-                        className="font-semibold text-[#0f766e] hover:underline"
+                        className="text-black underline underline-offset-4 font-medium"
                       >
                         {PROFILE.email}
                       </a>
                       .
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setSubmittedName(null)}
-                      className="mt-5 px-5 py-2.5 rounded-lg bg-[#0f766e] hover:bg-[#0b5e58] text-white text-[14px] font-semibold transition-colors cursor-pointer"
-                    >
-                      Send Another Message
-                    </button>
-                  </motion.div>
+                  </div>
                 ) : (
-                  <motion.form
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    onSubmit={handleSubmit}
-                    className="space-y-4"
-                    noValidate
-                  >
-                    <div className="relative">
-                      <User className="w-4 h-4 text-[#456068] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="text"
-                        name="name"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="Name"
-                        aria-label="Your name"
-                        required
-                        className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#f4f7f8] border border-teal-900/20 text-[15px] text-[#071a21] placeholder:text-[#577179] focus:outline-none focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] transition-shadow"
-                      />
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <label className="space-y-1.5 text-xs font-mono text-[#3a3a3a]">
+                        <span>Name</span>
+                        <input
+                          type="text"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Your name"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#fafafa] border border-black/16 text-sm font-sans text-black placeholder:text-[#737373] focus:outline-none focus:border-black"
+                        />
+                      </label>
+                      <label className="space-y-1.5 text-xs font-mono text-[#3a3a3a]">
+                        <span>Email</span>
+                        <input
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="you@example.com"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#fafafa] border border-black/16 text-sm font-sans text-black placeholder:text-[#737373] focus:outline-none focus:border-black"
+                        />
+                      </label>
                     </div>
 
-                    <div className="relative">
-                      <Mail className="w-4 h-4 text-[#456068] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="email"
-                        name="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="Email"
-                        aria-label="Your email address"
-                        required
-                        className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#f4f7f8] border border-teal-900/20 text-[15px] text-[#071a21] placeholder:text-[#577179] focus:outline-none focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] transition-shadow"
-                      />
-                    </div>
-
-                    <div className="relative">
-                      <Phone className="w-4 h-4 text-[#456068] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="Phone"
-                        aria-label="Your phone number"
-                        className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#f4f7f8] border border-teal-900/20 text-[15px] text-[#071a21] placeholder:text-[#577179] focus:outline-none focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] transition-shadow"
-                      />
-                    </div>
-
-                    <div className="relative">
-                      <MessageSquare className="w-4 h-4 text-[#456068] absolute left-3.5 top-3.5 pointer-events-none" />
+                    <label className="block space-y-1.5 text-xs font-mono text-[#3a3a3a]">
+                      <span>Message</span>
                       <textarea
-                        name="message"
                         rows={4}
-                        value={form.message}
-                        onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        placeholder="Message"
-                        aria-label="Your message"
-                        required
-                        className="w-full pl-10 pr-4 py-3 rounded-lg bg-[#f4f7f8] border border-teal-900/20 text-[15px] text-[#071a21] placeholder:text-[#577179] resize-y min-h-[120px] focus:outline-none focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] transition-shadow"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder="Tell me about your project or opportunity..."
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#fafafa] border border-black/16 text-sm font-sans text-black placeholder:text-[#737373] focus:outline-none focus:border-black resize-none"
                       />
-                    </div>
+                    </label>
 
                     {error && (
-                      <p role="alert" className="text-[13.5px] font-medium text-red-700">
+                      <p role="alert" className="text-xs text-[#b45309] font-medium">
                         {error}
                       </p>
                     )}
 
-                    <div className="flex justify-end pt-1">
-                      <motion.button
-                        type="submit"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.97 }}
-                        className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-[#0f766e] hover:bg-[#0b5e58] text-white text-[15px] font-semibold shadow-[0_10px_24px_rgba(15,118,110,0.28)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0f766e]"
-                      >
-                        <span>Submit</span>
-                        <Send className="w-4 h-4" />
-                      </motion.button>
-                    </div>
-                  </motion.form>
+                    <button
+                      type="submit"
+                      className="px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#0f172a] via-[#1d4ed8] to-[#0f766e] text-white text-sm font-medium hover:opacity-95 transition-opacity cursor-pointer"
+                    >
+                      Send message
+                    </button>
+                  </>
                 )}
-              </AnimatePresence>
-            </div>
-          </div>
-        </motion.div>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <ul className="mt-16 divide-y divide-slate-200 border-y border-slate-200 max-w-3xl">
+          {PROFILE.socials.map((item, idx) => {
+            const arrowColors = [
+              'text-[#1d4ed8]',
+              'text-[#0f766e]',
+              'text-[#b45309]',
+              'text-[#4338ca]',
+            ];
+            const hoverColors = [
+              'hover:text-[#1d4ed8]',
+              'hover:text-[#0f766e]',
+              'hover:text-[#b45309]',
+              'hover:text-[#4338ca]',
+            ];
+            return (
+              <li key={item.id}>
+                <a
+                  href={item.href}
+                  target={item.href.startsWith('http') ? '_blank' : undefined}
+                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className={`group py-5 flex items-center justify-between gap-4 text-[#0f172a] ${hoverColors[idx % hoverColors.length]} transition-colors`}
+                >
+                  <div className="flex items-baseline gap-4 min-w-0">
+                    <span className="font-display font-light text-2xl sm:text-[1.7rem]">
+                      {item.label}
+                    </span>
+                    <span className="font-mono text-xs text-[#64748b] truncate">
+                      {item.handle}
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className={`w-5 h-5 ${arrowColors[idx % arrowColors.length]} shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5`}
+                  />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

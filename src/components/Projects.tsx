@@ -1,290 +1,191 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Code2, ExternalLink, Laptop, X } from 'lucide-react';
-import {
-  PROFILE,
-  PROJECTS,
-  type ProjectCategory,
-  type ProjectItem,
-} from '../data/portfolioData';
-import { SocialGlyph } from './TechIcons';
+import { ArrowUpRight, Minus, Plus } from 'lucide-react';
+import { PROJECTS, PROFILE } from '../data/portfolioData';
+import { ProjectVisual } from './ProjectVisual';
 
-const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'fullstack', label: 'Full-Stack' },
-  { id: 'web', label: 'Web Studio' },
-  { id: 'mobile', label: 'Mobile App' },
-];
+const PROJECT_ACCENTS: Record<
+  string,
+  { text: string; hoverText: string; hoverBorder: string; rule: string }
+> = {
+  codeface: {
+    text: 'text-[#1d4ed8]',
+    hoverText: 'hover:text-[#1d4ed8]',
+    hoverBorder: 'hover:border-[#1d4ed8]',
+    rule: 'border-[#cdd8ea]',
+  },
+  frame6: {
+    text: 'text-[#b45309]',
+    hoverText: 'hover:text-[#b45309]',
+    hoverBorder: 'hover:border-[#b45309]',
+    rule: 'border-[#e8d5b7]',
+  },
+  reciperadar: {
+    text: 'text-[#0f766e]',
+    hoverText: 'hover:text-[#0f766e]',
+    hoverBorder: 'hover:border-[#0f766e]',
+    rule: 'border-[#c2e0dc]',
+  },
+  supplio: {
+    text: 'text-[#4338ca]',
+    hoverText: 'hover:text-[#4338ca]',
+    hoverBorder: 'hover:border-[#4338ca]',
+    rule: 'border-[#d0d4ee]',
+  },
+};
 
 export function Projects() {
-  const [filter, setFilter] = useState<ProjectCategory>('all');
-  const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const visibleProjects =
-    filter === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === filter);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
-    };
-    if (selected) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', onKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [selected]);
+  const toggleProject = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
 
   return (
-    <section id="work" className="bg-[#071a21] py-20 lg:py-24 text-white">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center text-center"
-        >
-          <div className="flex items-center justify-center gap-3">
-            <Laptop className="w-8 h-8 text-white" strokeWidth={2.2} />
-            <h2 className="text-[clamp(1.9rem,3.4vw,2.5rem)] font-extrabold tracking-tight text-white">
-              Projects <span className="text-[#fbbf24]">Made</span>
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className="py-24 sm:py-32 border-b border-black/10 bg-white"
+    >
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+        <header className="mb-16 sm:mb-20 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs text-[#64748b] flex items-center gap-3 mb-4">
+              <span className="text-[#1d4ed8] font-semibold tabular-nums">03</span>
+              <span>Selected work</span>
+            </p>
+            <h2
+              id="projects-title"
+              className="font-display font-light text-[clamp(2.2rem,4.6vw,3.9rem)] leading-[1.04] tracking-[-0.035em] text-[#0f172a]"
+            >
+              Projects I’m building{' '}
+              <em className="font-display-italic hero-gradient-text pr-1">and shipping.</em>
             </h2>
           </div>
 
-          <p className="mt-3 text-[15px] text-[#c7dcdf]">
-            Live repositories from{' '}
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#fbbf24] font-semibold hover:underline"
-            >
-              github.com/Somu5coder
-            </a>
-          </p>
-
-          <div
-            role="tablist"
-            aria-label="Filter projects by category"
-            className="mt-6 inline-flex flex-wrap justify-center items-center gap-1 p-1.5 rounded-xl bg-white/6 border border-white/10"
+          <a
+            href={PROFILE.githubReposUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#334155] hover:text-[#1d4ed8] border-b border-slate-300 hover:border-[#1d4ed8] pb-1 transition-colors whitespace-nowrap shrink-0"
           >
-            {PROJECT_FILTERS.map((tab) => {
-              const active = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(tab.id)}
-                  className={`relative px-4 py-2 text-[13.5px] font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fbbf24] ${
-                    active ? 'text-[#071a21]' : 'text-white/80 hover:text-white'
+            All repositories on GitHub <ArrowUpRight className="w-3.5 h-3.5 text-[#1d4ed8]" />
+          </a>
+        </header>
+
+        <div className="space-y-24 sm:space-y-32">
+          {PROJECTS.map((project, idx) => {
+            const isFlipped = idx % 2 === 1;
+            const isExpanded = expandedId === project.id;
+            const accent = PROJECT_ACCENTS[project.id] ?? PROJECT_ACCENTS.codeface;
+
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center"
+              >
+                <div className={isFlipped ? 'lg:order-2' : 'lg:order-1'}>
+                  <ProjectVisual id={project.id} />
+                </div>
+
+                <div
+                  className={`flex flex-col items-start gap-5 ${
+                    isFlipped ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="project-filter-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 bg-[#fbbf24] rounded-lg"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
-
-        <motion.div
-          layout
-          className={`mt-12 grid gap-6 ${
-            visibleProjects.length === 1
-              ? 'grid-cols-1 max-w-xl mx-auto'
-              : visibleProjects.length === 4
-                ? 'grid-cols-1 md:grid-cols-2'
-                : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-          }`}
-        >
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, idx) => (
-              <motion.button
-                key={project.id}
-                layout
-                type="button"
-                onClick={() => setSelected(project)}
-                initial={{ opacity: 0, y: 24, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{
-                  duration: 0.35,
-                  delay: idx * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                whileHover={{ y: -6 }}
-                className="group text-left flex flex-col relative rounded-xl overflow-hidden bg-[#0c2932] border border-white/10 hover:border-[#fbbf24]/50 shadow-[0_14px_34px_rgba(0,0,0,0.35)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fbbf24] transition-colors"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#092129]">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#071a21]/85 via-[#071a21]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
-                    aria-hidden="true"
-                  >
-                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#071a21] text-[13.5px] font-bold shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                      <span>View Repository</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                  <p className="font-mono text-xs text-[#64748b] flex items-center gap-2.5">
+                    <span className={`${accent.text} font-semibold tabular-nums`}>
+                      {project.index}
                     </span>
-                  </div>
-                </div>
-
-                <div className="flex-1 w-full bg-[#fbbf24] px-5 py-4 text-[#071a21] transition-colors group-hover:bg-[#fcd34d] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-[19px] font-extrabold tracking-tight leading-snug truncate">
-                        {project.title}
-                      </h3>
-                      <span className="text-[12px] font-semibold text-[#071a21]/75 font-mono tabular-nums shrink-0">
-                        {project.year}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[13px] font-semibold text-[#071a21]/80">
-                      {project.categoryLabel}
-                    </p>
-                    <p className="mt-2 text-[13.5px] font-medium text-[#071a21]/90 leading-snug line-clamp-2">
-                      {project.shortDescription}
-                    </p>
-                  </div>
-                </div>
-              </motion.button>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45, delay: 0.1 }}
-          className="mt-12 flex justify-center"
-        >
-          <a
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0f766e] hover:bg-[#fbbf24] text-white hover:text-[#071a21] text-[14.5px] font-semibold transition-colors whitespace-nowrap shadow-[0_10px_24px_rgba(15,118,110,0.28)]"
-          >
-            <SocialGlyph id="github" className="w-4 h-4" />
-            <span>View All Repositories on GitHub</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
-        </motion.div>
-      </div>
-
-      {/* Fullscreen Project Detail Lightbox */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 bg-[#071a21]/85 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center overflow-y-auto"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 20 }}
-              transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl bg-white text-[#071a21] rounded-2xl overflow-hidden shadow-2xl my-auto"
-            >
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Close project details"
-                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#071a21]/85 hover:bg-[#071a21] text-white inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fbbf24]"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="aspect-[16/8.5] bg-[#0c2932] overflow-hidden">
-                <img
-                  src={selected.image}
-                  alt={selected.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#456068]">
-                  <span>{selected.categoryLabel}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">{selected.year}</span>
-                </div>
-
-                <h3
-                  id="project-modal-title"
-                  className="mt-1.5 text-[26px] sm:text-[30px] font-extrabold text-[#071a21] tracking-tight"
-                >
-                  {selected.title}
-                </h3>
-
-                <p className="mt-3 text-[15px] leading-relaxed text-[#284049]">
-                  {selected.fullDescription}
-                </p>
-
-                <div className="mt-5">
-                  <h4 className="text-[13px] font-semibold text-[#071a21] mb-2">
-                    Key Highlights
-                  </h4>
-                  <ul className="space-y-1.5 text-[14.5px] text-[#284049]">
-                    {selected.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2.5">
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0" aria-hidden="true" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-teal-900/12 flex flex-wrap items-center justify-between gap-4">
-                  <p className="text-[13.5px] font-medium text-[#456068]">
-                    {selected.stack.join(' · ')}
+                    <span aria-hidden="true">·</span>
+                    <span>{project.kicker}</span>
                   </p>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <a
-                      href={selected.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0f766e] hover:bg-[#0b5e58] text-white text-[14px] font-semibold transition-colors"
+                  <h3 className="font-display font-light text-4xl sm:text-5xl tracking-[-0.03em] text-[#0f172a]">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-[15px] sm:text-base leading-[1.68] text-[#334155] max-w-[52ch]">
+                    {project.summary}
+                  </p>
+
+                  <dl className={`w-full grid grid-cols-3 gap-4 py-5 border-y ${accent.rule}`}>
+                    {project.metrics.map((metric) => (
+                      <div key={metric.label} className="space-y-1">
+                        <dt className={`font-display font-normal text-sm sm:text-base ${accent.text}`}>
+                          {metric.label}
+                        </dt>
+                        <dd className="text-xs text-[#64748b] leading-snug">
+                          {metric.detail}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="font-mono text-xs text-[#475569] leading-relaxed">
+                    {project.stack.join(' · ')}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-6 pt-1">
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => toggleProject(project.id)}
+                      className={`inline-flex items-center gap-2 text-xs font-mono ${accent.text} font-medium hover:opacity-75 transition-opacity cursor-pointer`}
                     >
-                      <Code2 className="w-4 h-4" />
-                      <span>Open on GitHub</span>
+                      {isExpanded ? (
+                        <Minus className="w-3.5 h-3.5" />
+                      ) : (
+                        <Plus className="w-3.5 h-3.5" />
+                      )}
+                      <span>Case study</span>
+                    </button>
+
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1 text-xs font-mono text-[#334155] ${accent.hoverText} border-b border-transparent ${accent.hoverBorder} pb-0.5 transition-colors`}
+                    >
+                      View on GitHub <ArrowUpRight className={`w-3.5 h-3.5 ${accent.text}`} />
                     </a>
                   </div>
+
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                        className="w-full overflow-hidden"
+                      >
+                        <div className={`pt-5 mt-1 border-t ${accent.rule} space-y-3`}>
+                          <p className={`font-mono text-[11px] ${accent.text} font-semibold`}>
+                            Project overview
+                          </p>
+                          <p className="text-sm leading-[1.68] text-[#334155]">
+                            {project.overview}
+                          </p>
+                          <ul className="space-y-1.5 text-sm text-[#334155] list-disc pl-5">
+                            {project.highlights.map((bullet) => (
+                              <li key={bullet}>{bullet}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }

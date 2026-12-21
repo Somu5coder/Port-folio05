@@ -1,278 +1,307 @@
-import heroAvatarImg from '../assets/images/hero_creative_avatar_1797779332372.jpg';
-import aboutWorkspaceImg from '../assets/images/about_creative_portrait_1797779334433.jpg';
-import eduModernCampusImg from '../assets/images/edu_modern_campus_1797779334761.jpg';
-import eduHeritageArchImg from '../assets/images/edu_heritage_arch_1797779335324.jpg';
-import repoCodeFaceImg from '../assets/images/repo_codeface_1797779736177.jpg';
-import repoFrame6Img from '../assets/images/repo_frame6_1797779739752.jpg';
-import repoRecipeRadarImg from '../assets/images/repo_reciperadar_1797779739313.jpg';
-import repoSupplioImg from '../assets/images/repo_supplio_1797780215722.jpg';
+import heroCoderComputer from '../assets/images/hero_coder_computer_1797861540281.jpg';
 
-export type SkillCategory = 'all' | 'data' | 'fullstack' | 'tools';
+export type ProjectId = 'codeface' | 'frame6' | 'reciperadar' | 'supplio';
 
-export interface SkillItem {
-  id: string;
-  name: string;
-  category: Exclude<SkillCategory, 'all'>;
-  focus: string;
+export interface ProjectMetric {
+  label: string;
+  detail: string;
 }
-
-export interface EducationItem {
-  id: string;
-  degree: string;
-  institution: string;
-  shortCode: string;
-  period: string;
-  status: string;
-  image?: string;
-  highlights: string;
-}
-
-export type ProjectCategory = 'all' | 'fullstack' | 'web' | 'mobile';
 
 export interface ProjectItem {
-  id: string;
+  id: ProjectId;
+  index: string;
   title: string;
-  category: Exclude<ProjectCategory, 'all'>;
-  categoryLabel: string;
-  year: string;
-  shortDescription: string;
-  fullDescription: string;
+  kicker: string;
+  summary: string;
+  overview: string;
+  metrics: ProjectMetric[];
   stack: string[];
-  features: string[];
-  image: string;
+  highlights: string[];
   githubUrl: string;
-  liveUrl?: string;
-  featured?: boolean;
 }
 
-export interface ExperienceItem {
-  id: string;
-  organization: string;
-  role: string;
-  period: string;
-  side: 'left' | 'right';
-  location: string;
-  summary: string;
-  highlights: string[];
+export interface PrincipleItem {
+  numeral: string;
+  title: string;
+  body: string;
+}
+
+export interface MilestoneRow {
+  label: string;
+  title: string;
+  description: string;
 }
 
 export const PROFILE = {
   firstName: 'Somu',
   lastName: 'Maity',
   fullName: 'Somu Maity',
-  tagline: 'Software Developer | Full-Stack Engineer | BCA Student',
+  githubUsername: 'Somu5coder',
+  githubUrl: 'https://github.com/Somu5coder',
+  githubReposUrl: 'https://github.com/Somu5coder?tab=repositories',
   email: 'somumaity05@gmail.com',
   phone: '+91 8272986795',
+  phoneHref: 'tel:+918272986795',
   location: 'Singur, West Bengal, India',
-  githubUrl: 'https://github.com/Somu5coder?tab=repositories',
-  avatarUrl: heroAvatarImg,
-  portraitUrl: aboutWorkspaceImg,
-  contactIllustrationUrl: './assets/portfolio/contact_illustration.png',
-  typingRoles: [
-    'Full-Stack Engineering',
-    'Web Development',
-    'Flutter App Development',
-    'Competitive Programming',
-    'System Design',
+  roleLine: 'Software Developer · Full-Stack Engineer · BCA 2024–2027',
+  heroLead:
+    'I build full-stack web platforms, cross-platform Flutter apps, and clean database systems while pursuing my BCA at Marwadi University.',
+  portraitUrl: heroCoderComputer,
+  portraitCaptionLeft: 'Singur, West Bengal',
+  portraitCaptionRight: 'BCA 2024–27',
+  aboutLead: 'I’m Somu Maity, learning and shipping through practical projects.',
+  aboutParagraphs: [
+    'I am currently pursuing a Bachelor of Computer Applications (2024–2027) at Marwadi University after completing my schooling at Jogamaya Memorial Institute in Singur, West Bengal.',
+    'My work spans PHP, TypeScript, React JS, Node JS, Dart/Flutter, and SQL. From real-time coding platforms like CodeFace to browser video studios like Frame6, recipe apps like RecipeRadar, and supply workflows like Supplio, I focus on clean architecture and thoughtful interfaces.',
   ],
-  bio: "I am Somu Maity, a Software Developer and Full-Stack Engineer based in Singur, West Bengal, India. I am currently pursuing my Bachelor of Computer Application (2024 – 2027) at Marwadi University, after completing my schooling at Jogamaya Memorial Institute, Singur. I enjoy building practical, real-world web and mobile applications using PHP, TypeScript, React JS, Node JS, Dart/Flutter, and SQL. From real-time coding platforms like CodeFace to kinetic video editors like Frame6, cross-platform recipe apps like RecipeRadar, and supply tools like Supplio, I focus on clean architecture, smooth interfaces, and solving meaningful problems.",
-  stats: [
-    { value: '4', label: 'Featured GitHub Projects' },
-    { value: '14', label: 'Core Technologies Practiced' },
-    { value: 'BCA', label: 'Marwadi University' },
-    { value: '2024–27', label: 'Bachelor of Computer Application' },
+  facts: [
+    { label: 'Degree', value: 'Bachelor of Computer Applications' },
+    { label: 'University', value: 'Marwadi University' },
+    { label: 'Study Period', value: '2024–27', large: true },
+    { label: 'Location', value: 'Singur, West Bengal' },
   ],
   socials: [
-    {
-      id: 'linkedin',
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com',
-    },
-    {
-      id: 'github',
-      label: 'GitHub',
-      href: 'https://github.com/Somu5coder',
-    },
-    {
-      id: 'leetcode',
-      label: 'LeetCode',
-      href: 'https://leetcode.com',
-    },
-    {
-      id: 'geeksforgeeks',
-      label: 'GeeksforGeeks',
-      href: 'https://www.geeksforgeeks.org',
-    },
-    {
-      id: 'hackerrank',
-      label: 'HackerRank',
-      href: 'https://www.hackerrank.com',
-    },
-    {
-      id: 'codechef',
-      label: 'CodeChef',
-      href: 'https://www.codechef.com',
-    },
+    { id: 'github', label: 'GitHub', handle: '@Somu5coder', href: 'https://github.com/Somu5coder' },
+    { id: 'linkedin', label: 'LinkedIn', handle: 'Connect', href: 'https://www.linkedin.com' },
+    { id: 'leetcode', label: 'LeetCode', handle: 'Practice', href: 'https://leetcode.com' },
+    { id: 'phone', label: 'Phone', handle: '+91 8272986795', href: 'tel:+918272986795' },
   ],
 };
 
-export const SKILLS: SkillItem[] = [
-  { id: 'python', name: 'Python', category: 'data', focus: 'Scripting & automation' },
-  { id: 'numpy', name: 'NumPy', category: 'data', focus: 'Vectorized computation' },
-  { id: 'pandas', name: 'Pandas', category: 'data', focus: 'Data wrangling & EDA' },
-  { id: 'matplotlib', name: 'Matplotlib', category: 'data', focus: 'Statistical plotting' },
-  { id: 'seaborn', name: 'Seaborn', category: 'data', focus: 'Visual data insights' },
-  { id: 'jupyter', name: 'Jupyter Notebook', category: 'tools', focus: 'Interactive notebooks' },
-  { id: 'colab', name: 'Google Colab', category: 'tools', focus: 'Cloud Python workspace' },
-  { id: 'sql', name: 'SQL', category: 'data', focus: 'Relational querying' },
-  { id: 'mongodb', name: 'MongoDB', category: 'fullstack', focus: 'Document data modeling' },
-  { id: 'mysql', name: 'MySQL', category: 'fullstack', focus: 'Structured persistence' },
-  { id: 'powerbi', name: 'Power BI', category: 'data', focus: 'BI reporting & DAX' },
-  { id: 'tableau', name: 'Tableau', category: 'data', focus: 'Interactive dashboards' },
-  { id: 'react', name: 'React JS', category: 'fullstack', focus: 'Component interfaces' },
-  { id: 'nodejs', name: 'Node JS', category: 'fullstack', focus: 'Scalable API backends' },
+export const TICKER_ITEMS = [
+  'Full-Stack Engineering',
+  'Web Development',
+  'Flutter Apps',
+  'PHP & TypeScript',
+  'React & Node JS',
+  'Databases & SQL',
+  'Competitive Programming',
+  'System Design',
+  'Marwadi University',
 ];
 
-export const EDUCATION: EducationItem[] = [
+export const PRINCIPLES: PrincipleItem[] = [
   {
-    id: 'bca',
-    degree: 'Bachelor Of Computer Application',
-    institution: 'Marwadi University',
-    shortCode: 'MU',
-    period: '2024 - 2027',
-    status: 'Pursuing',
-    image: eduModernCampusImg,
-    highlights: 'Studying software engineering, data structures, databases, web technologies, and full-stack application development at Marwadi University.',
+    numeral: 'i.',
+    title: 'Learn through building',
+    body: 'Turning coursework and curiosity into working web, mobile, and database applications.',
   },
   {
-    id: 'jmi',
-    degree: 'Higher Secondary & Secondary Education',
-    institution: 'Jogamaya Memorial Institute',
-    shortCode: 'Singur, West Bengal',
-    period: 'Completed',
-    status: 'CISCE (ICSE & ISC)',
-    image: eduHeritageArchImg,
-    highlights: 'Completed schooling at Jogamaya Memorial Institute, Singur, Hooghly, building strong fundamentals in mathematics, computing, and structured problem solving.',
+    numeral: 'ii.',
+    title: 'Think across the stack',
+    body: 'Comfort moving between clean interfaces, backend APIs, relational queries, and deployment.',
+  },
+  {
+    numeral: 'iii.',
+    title: 'Keep systems readable',
+    body: 'Favoring straightforward architecture, resilient fallbacks, and maintainable code over hype.',
+  },
+];
+
+export const ABOUT_TIMELINE: MilestoneRow[] = [
+  {
+    label: 'SkillMe · 1 Month',
+    title: 'Flutter Developer Intern',
+    description:
+      'Built RecipeRadar from scratch during a 1-month remote internship using Dart, Flutter, and TheMealDB API.',
+  },
+  {
+    label: '2024–2027',
+    title: 'BCA Student · Marwadi University',
+    description:
+      'Pursuing Bachelor of Computer Applications with focus on software engineering, databases, and web technologies.',
+  },
+  {
+    label: 'CISCE · ICSE & ISC',
+    title: 'Jogamaya Memorial Institute',
+    description:
+      'Completed secondary and higher secondary schooling in Singur, West Bengal.',
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'codeface',
+    index: '01',
     title: 'CodeFace',
-    category: 'fullstack',
-    categoryLabel: 'PHP · Full-Stack Platform',
-    year: '2026',
-    shortDescription: 'Real-time coding practice, structured learning, and pair-programming platform built with zero frameworks.',
-    fullDescription: 'CodeFace is a full-stack coding practice, structured learning, and real-time engineering collaboration platform built without external framework dependencies—using Vanilla HTML/CSS/JS on the frontend and PHP 8+ with PDO (SQLite & MySQL) on the backend, packaged cleanly with Docker.',
-    stack: ['PHP 8+', 'JavaScript', 'CSS3', 'MySQL / SQLite', 'Docker'],
-    features: [
-      'Real-time coding practice and collaborative pair-programming workflows',
-      'Structured learning paths bridging algorithm drills and software engineering',
-      'Zero external framework overhead with clean PHP PDO database layer',
-      'Containerized deployment ready via Dockerfile and Render configuration',
+    kicker: 'Full-Stack Platform',
+    summary:
+      'A real-time coding practice, structured learning, and pair-programming platform built with zero external frameworks.',
+    overview:
+      'CodeFace pairs a lightweight Vanilla HTML, CSS, and JavaScript frontend with a PHP 8+ PDO backend supporting both SQLite and MySQL, packaged cleanly with Docker.',
+    metrics: [
+      { label: 'PHP 8+', detail: 'zero-framework backend' },
+      { label: 'SQLite / MySQL', detail: 'PDO database layer' },
+      { label: 'Docker', detail: 'container-ready deploy' },
     ],
-    image: repoCodeFaceImg,
+    stack: ['PHP 8+', 'JavaScript', 'CSS3', 'MySQL', 'SQLite', 'Docker'],
+    highlights: [
+      'Real-time coding practice rooms and structured pair-programming workflows.',
+      'Guided learning tracks connecting algorithmic drills with practical software building.',
+      'Zero external framework overhead for fast loading and simple self-hosting.',
+      'Containerized setup via Dockerfile ready for cloud deployment.',
+    ],
     githubUrl: 'https://github.com/Somu5coder/CodeFace',
-    liveUrl: 'https://github.com/Somu5coder/CodeFace',
-    featured: true,
   },
   {
     id: 'frame6',
+    index: '02',
     title: 'Frame6',
-    category: 'web',
-    categoryLabel: 'TypeScript · Video Editor',
-    year: '2026',
-    shortDescription: 'Kinetic web video editor studio with multi-scene storyboards and browser export.',
-    fullDescription: 'Frame6 is a modern browser-based video editor and kinetic studio built with TypeScript, React, Vite, and Express. Designed for arranging multi-scene storyboards, coordinating timeline playback and narration, and exporting polished clips straight from the browser.',
-    stack: ['TypeScript', 'React', 'Vite', 'Express', 'Tailwind CSS'],
-    features: [
-      'Multi-scene storyboard composer with fluid timeline controls',
-      'Full-stack TypeScript architecture with Express backend and Vite frontend',
-      'In-browser video preview, scene pacing, and direct export workflow',
-      'Clean responsive dark studio interface optimized for creative editing',
+    kicker: 'Web Video Studio',
+    summary:
+      'A browser-based video editor and storyboard studio for pacing multi-scene timelines and exporting polished clips.',
+    overview:
+      'Built with TypeScript, React, Vite, Express, and Tailwind CSS, Frame6 gives creators a crisp dark-studio workspace for assembling scenes, previewing transitions, and exporting directly in the browser.',
+    metrics: [
+      { label: 'Storyboard', detail: 'multi-scene timeline' },
+      { label: 'TypeScript', detail: 'React + Express stack' },
+      { label: 'Direct Export', detail: 'browser-first workflow' },
     ],
-    image: repoFrame6Img,
+    stack: ['TypeScript', 'React', 'Vite', 'Express', 'Tailwind CSS'],
+    highlights: [
+      'Multi-scene storyboard composer with responsive timeline playback controls.',
+      'Full-stack TypeScript architecture pairing an Express server with a Vite frontend.',
+      'In-browser preview, pacing controls, and streamlined video export pipeline.',
+    ],
     githubUrl: 'https://github.com/Somu5coder/Frame6',
-    liveUrl: 'https://github.com/Somu5coder/Frame6',
   },
   {
     id: 'reciperadar',
+    index: '03',
     title: 'RecipeRadar',
-    category: 'mobile',
-    categoryLabel: 'Dart · Flutter App',
-    year: '2026',
-    shortDescription: 'Cross-platform Flutter recipe discovery & meal-planning app with 3D book opening animation.',
-    fullDescription: 'RecipeRadar is a modern cross-platform Flutter app for discovering recipes and planning weekly meals. It pairs live TheMealDB API integration and automatic offline fallback with an animated 3D Book of Recipes intro, calorie calculator, dark mode, and secure OTP login.',
-    stack: ['Dart', 'Flutter', 'TheMealDB API', 'Cross-Platform', 'Dark Mode'],
-    features: [
-      'Animated 3D Book of Recipes opening sequence right on launch',
-      'Live recipe discovery via TheMealDB API with offline fallback support',
-      'Built-in calorie calculator, activity history, and weekly meal planner',
-      'Dark mode support alongside email/password and 6-digit OTP security',
+    kicker: 'SkillMe Internship · Mobile App',
+    summary:
+      'A cross-platform Flutter recipe discovery and meal-planning app featuring a 3D book opening intro and offline fallback.',
+    overview:
+      'Created during my 1-month Flutter Developer internship at SkillMe. RecipeRadar integrates live TheMealDB API discovery with offline resilience, a weekly planner, calorie calculator, dark mode, and 6-digit OTP sign-in.',
+    metrics: [
+      { label: 'Flutter & Dart', detail: 'cross-platform app' },
+      { label: 'TheMealDB', detail: 'API + offline fallback' },
+      { label: 'OTP Auth', detail: '6-digit secure sign-in' },
     ],
-    image: repoRecipeRadarImg,
+    stack: ['Dart', 'Flutter', 'TheMealDB API', 'Offline Fallback', 'Dark Mode'],
+    highlights: [
+      'Animated 3D Book of Recipes opening sequence right at launch.',
+      'Live recipe discovery powered by TheMealDB API with automatic offline fallback.',
+      'Integrated calorie calculator, activity history, and weekly meal planner.',
+      'Dark mode support alongside email/password and 6-digit OTP authentication.',
+    ],
     githubUrl: 'https://github.com/Somu5coder/ReceipeRadar',
-    liveUrl: 'https://github.com/Somu5coder/ReceipeRadar',
   },
   {
     id: 'supplio',
+    index: '04',
     title: 'Supplio',
-    category: 'fullstack',
-    categoryLabel: 'Full-Stack · Supply & Operations',
-    year: '2026',
-    shortDescription: 'Modern supply management and inventory workflow platform hosted on GitHub.',
-    fullDescription: 'Supplio is a full-stack supply and operations platform designed to streamline stock tracking, supplier coordination, and order workflows through a clean, responsive dashboard experience.',
-    stack: ['Full-Stack', 'JavaScript / TypeScript', 'Database', 'Responsive UI'],
-    features: [
-      'Centralized tracking for inventory, orders, and supplier workflows',
-      'Clean responsive dashboard designed for quick operational visibility',
-      'Structured backend architecture built for reliability and growth',
+    kicker: 'Supply & Operations',
+    summary:
+      'A full-stack supply management and inventory workflow platform designed for clear stock and order visibility.',
+    overview:
+      'Supplio organizes inventory records, supplier coordination, and order tracking inside a responsive dashboard built for day-to-day operational clarity.',
+    metrics: [
+      { label: 'Inventory', detail: 'centralized stock tracking' },
+      { label: 'Orders', detail: 'supplier workflow view' },
+      { label: 'Responsive', detail: 'full-stack dashboard' },
     ],
-    image: repoSupplioImg,
+    stack: ['Full-Stack', 'JavaScript', 'TypeScript', 'Database', 'Responsive UI'],
+    highlights: [
+      'Centralized workspace for stock quantities, orders, and supplier details.',
+      'Clean responsive layout structured for quick status scanning.',
+      'Extensible backend designed around reliable relational data flows.',
+    ],
     githubUrl: 'https://github.com/Somu5coder/supplio',
-    liveUrl: 'https://github.com/Somu5coder/supplio',
   },
 ];
 
-export const EXPERIENCES: ExperienceItem[] = [
+export interface SkillEntry {
+  name: string;
+  note: string;
+  featured?: boolean;
+}
+
+export interface SkillGroup {
+  index: string;
+  title: string;
+  note: string;
+  wide?: boolean;
+  items: SkillEntry[];
+}
+
+export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'skillme',
-    organization: 'SkillMe',
-    role: 'Flutter Developer Intern',
-    period: '1 Month Internship',
-    side: 'left',
-    location: 'Remote',
-    summary: 'Completed a 1-month Flutter Developer internship where I designed and built RecipeRadar from scratch.',
-    highlights: [
-      'Developed RecipeRadar, a cross-platform Flutter & Dart recipe discovery and meal-planning application.',
-      'Integrated live TheMealDB API fetching with automatic offline fallback, calorie calculator, and weekly planner.',
-      'Crafted an animated 3D Book of Recipes intro, dark mode theme, activity history, and 6-digit OTP sign-in flow.',
+    index: '01',
+    title: 'Languages',
+    note: 'Core languages used across study and shipped projects.',
+    wide: true,
+    items: [
+      { name: 'Python', note: 'Explored across academic and personal projects.', featured: true },
+      { name: 'TypeScript', note: 'Powers Frame6 and Supplio for type-safe full-stack apps.', featured: true },
+      { name: 'Java', note: 'Explored through programming coursework.' },
+      { name: 'PHP 8+', note: 'Powers the zero-framework PDO backend of CodeFace.' },
+      { name: 'Dart', note: 'Used with Flutter to build RecipeRadar during SkillMe internship.' },
+      { name: 'C', note: 'Core programming logic and problem-solving fundamentals.' },
+      { name: 'C#', note: 'Object-oriented programming explored in coursework.' },
     ],
   },
   {
-    id: 'marwadi',
-    organization: 'Marwadi University',
-    role: 'BCA Student',
-    period: '2024 - 2027',
-    side: 'right',
-    location: 'India',
-    summary: 'I am a BCA student at Marwadi University, focused on computer science fundamentals and real-world software projects.',
-    highlights: [
-      'Studying Python, Databases, Data Analytics, Web Technologies, and System Design.',
-      'Building practical applications including CodeFace, Frame6, RecipeRadar, and Supplio.',
-      'Participating in hands-on coding labs emphasizing algorithmic thinking and clean software practices.',
+    index: '02',
+    title: 'Frontend & Web',
+    note: 'Web interfaces and styling tools used across projects.',
+    items: [
+      { name: 'React', note: 'Component architecture powering Frame6 and this portfolio.' },
+      { name: 'Tailwind CSS', note: 'Utility-first styling used in Frame6 and this portfolio.' },
+      { name: 'JavaScript', note: 'Interactive UI logic across CodeFace and Supplio.' },
+      { name: 'HTML', note: 'Semantic structure across CodeFace and web apps.' },
+      { name: 'CSS3', note: 'Responsive layouts and custom visual systems in CodeFace.' },
+    ],
+  },
+  {
+    index: '03',
+    title: 'Frameworks & Backend',
+    note: 'Server runtimes and frameworks used to build APIs and web apps.',
+    items: [
+      { name: 'Express', note: 'Full-stack TypeScript backend server powering Frame6.' },
+      { name: 'Node.js', note: 'JavaScript runtime powering web servers and build tooling.' },
+      { name: 'Flask', note: 'Lightweight Python web framework explored in projects.' },
+      { name: 'Laravel', note: 'Modern PHP framework explored for web architecture.' },
+    ],
+  },
+  {
+    index: '04',
+    title: 'Application Development',
+    note: 'Cross-platform and mobile app development tools.',
+    items: [
+      { name: 'Flutter', note: 'Built RecipeRadar with 3D book intro and offline mode at SkillMe.' },
+      { name: 'Kotlin', note: 'Explored for native Android app development.' },
+      { name: 'TheMealDB API', note: 'Live recipe discovery API with offline fallback in RecipeRadar.' },
+    ],
+  },
+  {
+    index: '05',
+    title: 'Data',
+    note: 'Relational storage and database layers used in projects.',
+    items: [
+      { name: 'MySQL', note: 'Structured relational persistence used in CodeFace.' },
+      { name: 'SQLite3', note: 'Embedded local database storage in CodeFace and apps.' },
+      { name: 'PDO', note: 'Unified PHP database access layer supporting SQLite and MySQL.' },
+      { name: 'DBMS', note: 'Relational schema design, normalization, and SQL queries.' },
+    ],
+  },
+  {
+    index: '06',
+    title: 'Tooling & Project Work',
+    note: 'Build, container, and shipping workflow across all projects.',
+    items: [
+      { name: 'Docker', note: 'Containerized deployment setup powering CodeFace.' },
+      { name: 'Vite', note: 'Fast frontend bundler and dev server used in Frame6.' },
+      { name: 'Academic projects', note: 'Built while pursuing BCA at Marwadi University.' },
+      { name: 'Personal projects', note: 'Shipped CodeFace, Frame6, RecipeRadar, and Supplio.' },
     ],
   },
 ];
 
-export const MARQUEE_ITEMS = [
-  'Full-Stack Engineering',
-  'Software Development',
-  'BCA Student',
-  'Data Analytics',
-  'Competitive Programming',
-  'System Design',
-  'Mentorship',
-  'React & Node JS',
+export const CORE_FOCUS = [
+  'Frontend',
+  'Backend',
+  'Application development',
+  'Database management',
 ];
